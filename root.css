@@ -1,0 +1,479 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Optional: Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a4c1d4;
+    border-radius: 5px;
+}
+
+
+
+body{
+    background-color: #f6f9fb; 
+    color: #151414;
+    opacity: 0;
+    animation: pageFadeIn 1.5s ease-out forwards; 
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section, head {
+    opacity: 0;
+    animation: fadeInUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 10;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+li, a, button{
+    font-size: 16px;
+    
+    cursor: pointer;
+    color: #151414;
+    text-decoration: none;
+}
+
+  
+
+.head{
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 20px;
+    background-color: rgba(246, 249, 251, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.logo{
+   margin-top: 10px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+} 
+
+.logo:hover{
+    transform: scale(1.05);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.2);
+}
+
+.nav-bar{
+ 
+    list-style: none; 
+}
+.nav-bar li {
+    display: inline-block;
+    
+    
+}
+.nav-bar a {
+    padding: 10px 20px; 
+    text-decoration: none;
+    font-weight: 500;
+    transition: all -0.1s;
+}
+
+
+
+.nav-bar a:hover {
+  font-weight: 600;
+  cursor: pointer;
+  color: #1e2122;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 10px;
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+  
+}
+
+
+
+
+.btn{
+  background: #f6f9fb;
+   border: 1px solid #e1e7ef;
+  color: #1d283a;
+  font-size: 16px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+transition: all -0.1s;
+ 
+
+}
+
+.btn:hover {
+  background: #e1e7ef;
+  color: #1d283a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.intro{
+   display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 80vh; 
+    text-align: center;
+    padding-top: 10px; 
+    margin-bottom: 10px;
+
+}
+
+.intro h1{
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.text1{
+    font-size: 1.3rem;
+    color: #555;
+    font-style: normal;
+    margin-bottom: 20px;
+}
+
+.text2{
+     max-width: 600px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+    color: #666;
+}
+
+.btn-project {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #0077b5;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn-project:hover {
+  background: #005f91;
+  transform: translateY(-2px);
+  font-weight: 600;
+}
+
+
+#about{
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding-top: 100px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    background-color: #fff;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.about-image img{
+    max-width: 750px;
+    height: 495px;
+    border-radius: 10%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+}
+
+.about-text {
+    flex: 1;
+    padding: 20px;
+
+}
+
+   
+.about-text h2{
+    font-size: 2.2em;
+    font-weight: 600;
+    font-style: normal;
+    margin-bottom: 20px;
+    color: #222;
+}
+.about-text p {
+    font-size: 16px;
+    color: #555;
+    line-height: 2.8;
+    margin-bottom: 15px;
+}
+
+#service{
+    padding: 50px 20px;
+    background-color: #fff;
+    text-align: center;
+}
+
+#service h2 {
+    font-size: 2.2em;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+.cards-container{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.card{
+    width: 320px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.card img:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.card h3{
+     margin: 15px 0 10px;
+     text-align: center;
+}
+
+.card p{
+    text-align: center;
+     font-size: 15px;
+    padding: 0 15px 20px;
+    color: #555;
+    line-height: 1.6;
+}
+
+#contact {
+    padding: 80px 20px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+#contact h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #1e293b;
+}
+
+#contact form {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: "Inter", sans-serif;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+#contact textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#contact button {
+    padding: 15px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#contact button:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 1024px) {
+
+  .intro h1 {
+    font-size: 3rem;
+  }
+
+  #about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 90%;
+    height: auto;
+  }
+
+  .about-text p {
+    line-height: 1.8;
+  }
+
+  .cards-container {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .head {
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .nav-bar li {
+    display: block;
+    margin: 8px 0;
+    text-align: center;
+    flex-direction: row;
+  }
+
+  .intro h1 {
+    font-size: 2.3rem;
+  }
+
+  .text2 {
+    padding: 0 15px;
+  }
+
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  #contact form {
+    width: 95%;
+    padding: 25px;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .intro h1 {
+    font-size: 1.8rem;
+  }
+
+  .text1 {
+    font-size: 1rem;
+  }
+
+  .btn,
+  .btn-project {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .about-text h2,
+  #service h2,
+  #contact h2 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .about-text p {
+    font-size: 14px;
+  }
+}
